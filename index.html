@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Spécialiste appels d'offres BTP. Nous trouvons et montons vos dossiers pour décrocher des marchés publics. Analyse gratuite pour artisans et PME du bâtiment.">
+    <title>AO BTP Assistance - Spécialiste Appels d'Offres BTP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A28;
+            --secondary: #004E89;
+            --secondary-dark: #003A66;
+            --accent: #FFD700;
+            --text: #1a1a1a;
+            --text-light: #4a4a4a;
+            --bg: #FAFAFA;
+            --white: #FFFFFF;
+            --success: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Bebas Neue', 'Impact', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 9999;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Urgency Banner */
+        .urgency-banner {
+            background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+            color: white;
+            padding: 12px 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: var(--white);
+            padding: 80px 0 100px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 700px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn-large {
+            padding: 18px 36px;
+            font-size: 18px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--secondary);
+        }
+
+        .hero-contact-direct {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .hero-contact-direct a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-family: 'Bebas Neue', sans-serif;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: var(--white);
+            padding: 24px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .trust-items {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .trust-icon {
+            font-size: 28px;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: var(--white);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .problem-card {
+            background: var(--bg);
+            padding: 40px 32px;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .solution-card {
+            background: var(--white);
+            padding: 48px 36px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .solution-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--white);
+            margin: 0 auto 24px;
+        }
+
+        .solution-card h3 {
+            font-size: 26px;
+            margin-bottom: 16px;
+        }
+
+        .solution-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .solution-features {
+            list-style: none;
+            text-align: left;
+            margin-top: 24px;
+        }
+
+        .solution-features li {
+            padding: 10px 0;
+            color: var(--text-light);
+            display: flex;
+            gap: 10px;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 56px;
+            margin-bottom: 24px;
+        }
+
+        .cta-final p {
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: var(--bg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-cta .btn-secondary {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-final h2 {
+                font-size: 38px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+        ⚡ Places limitées ! Seulement 3 nouvelles entreprises accompagnées ce mois-ci
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">AO <span>BTP</span></div>
+                <div class="header-cta">
+                    <a href="tel:+33650030068" class="btn btn-secondary">📞 06 50 03 00 68</a>
+                    <a href="mailto:aoassistancebtp@gmail.com" class="btn btn-primary">Analyse Gratuite</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>
+                Vous perdez des chantiers BTP
+                <span>sans même le savoir.</span>
+            </h1>
+            <p class="hero-subtitle">73% des entreprises du bâtiment ne répondent jamais aux appels d'offres publics.</p>
+            <p class="hero-description">
+                Nous vous aidons à identifier les bons marchés, monter des dossiers conformes et décrocher des chantiers réguliers. Sans vous noyer dans l'administratif.
+            </p>
+            <div class="hero-ctas">
+                <a href="mailto:aoassistancebtp@gmail.com?subject=Demande%20analyse%20gratuite" class="btn btn-primary btn-large">📧 Recevoir mon analyse gratuite</a>
+                <a href="tel:+33650030068" class="btn btn-outline btn-large">📞 Appeler maintenant</a>
+            </div>
+            <p class="hero-contact-direct">
+                Ou contactez-nous : <a href="tel:+33650030068">06 50 03 00 68</a> • <a href="https://wa.me/33650030068">WhatsApp</a>
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">320K€</span>
+                    <span class="stat-label">Décrochés pour nos clients</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2/3</span>
+                    <span class="stat-label">Taux de réussite moyen</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1-2 sem.</span>
+                    <span class="stat-label">Montage d'un dossier</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-items">
+                <div class="trust-item">
+                    <span class="trust-icon">👩‍💼</span>
+                    <span>Spécialiste BTP</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">🌍</span>
+                    <span>100% à distance</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">✅</span>
+                    <span>Sans engagement</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon">⚡</span>
+                    <span>Réponse sous 24h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Le Vrai Problème</div>
+                <h2 class="section-title">Ce n'est pas votre savoir-faire qui bloque</h2>
+                <p class="section-subtitle">C'est le temps, la méthode et l'administratif qui vous empêchent de répondre aux appels d'offres.</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <h3>Pas le temps</h3>
+                    <p>Vous n'avez pas le temps de chercher, lire et analyser les centaines d'appels d'offres publiés chaque semaine dans votre région.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📋</div>
+                    <h3>Trop complexe</h3>
+                    <p>Les dossiers sont longs, techniques, remplis de jargon administratif. Une simple erreur de forme peut vous éliminer d'office.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🎯</div>
+                    <h3>Aucune méthode</h3>
+                    <p>Vous êtes excellent sur chantier, mais répondre à un marché public demande une méthode précise que personne ne vous a jamais enseignée.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <h3>Opportunités perdues</h3>
+                    <p>Pendant ce temps, d'autres entreprises (parfois moins compétentes) remportent des marchés auxquels vous auriez parfaitement pu répondre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Notre Approche</div>
+                <h2 class="section-title">Ce que ça change pour votre entreprise</h2>
+                <p class="section-subtitle">Nous ne promettons pas de gagner tous les marchés. Nous vous aidons à répondre mieux, plus vite et plus sérieusement.</p>
+            </div>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-number">1</div>
+                    <h3>Veille Ciblée</h3>
+                    <p>Nous identifions uniquement les appels d'offres pertinents pour votre activité, zone et capacités.</p>
+                    <ul class="solution-features">
+                        <li>Recherche quotidienne</li>
+                        <li>Filtrage selon vos critères</li>
+                        <li>Alertes par email</li>
+                        <li>Gain de temps massif</li>
+                    </ul>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-number">2</div>
+                    <h3>Dossiers Conformes</h3>
+                    <p>Nous montons vos réponses de manière claire, professionnelle et conforme aux exigences.</p>
+                    <ul class="solution-features">
+                        <li>Analyse du DCE</li>
+                        <li>Liste des pièces requises</li>
+                        <li>Rédaction du mémoire</li>
+                        <li>Contrôle avant dépôt</li>
+                    </ul>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-number">3</div>
+                    <h3>Marchés Décrochés</h3>
+                    <p>Vous transformez les appels d'offres en véritable levier pour obtenir de nouveaux chantiers réguliers.</p>
+                    <ul class="solution-features">
+                        <li>Augmentation du CA</li>
+                        <li>Clients publics fiables</li>
+                        <li>Planning rempli</li>
+                  
